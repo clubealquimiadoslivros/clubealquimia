@@ -1,4 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clube Alquimia dos Livros</title>
+<meta name="description" content="Clube Alquimia dos Livros: literatura, encontros e amizades em Manaus.">
+<style>
+:root {
+  --marsala: #571d24;
+  --marsala-dark: #381319;
+  --gold: #ad8b50;
+  --cream: #f8f3eb;
+  --beige: #eee5d8;
+  --text: #302927;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.7;
+}
+header {
+  background: var(--marsala);
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 55px;
+  height: 55px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 25px;
+}
+.brand strong { font-size: 19px; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+nav a:hover { color: #e4c98e; }
+.hero {
+  min-height: 440px;
+  padding: 75px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(110deg, rgba(45,15,20,.94), rgba(87,29,36,.78)),
+    radial-gradient(circle at 80% 20%, #a17a4b, transparent 35%);
+}
+.hero-content { max-width: 760px; }
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+.hero p { font-size: 19px; color: #f1e5d7; }
+.gold-line {
+  width: 75px;
+  height: 2px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: var(--marsala);
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+.subtitle {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 35px;
+  color: #71645e;
+}
+.about {
+  max-width: 900px;
+  margin: auto;
+  font-size: 17px;
+  text-align: justify;
+}
+.reading {
+  background: var(--beige);
+}
+.reading-card {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 35px;
+  align-items: center;
+  box-shadow: 0 5px 25px rgba(40,20,20,.07);
+}
+.book-placeholder {
+  min-height: 265px;
+  border: 1px dashed var(--gold);
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 15px;
+  color: var(--marsala);
+  background: #f8f3eb;
+}
+.reading h3 {
+  color: var(--marsala);
+  font-size: 32px;
+  margin: 8px 0;
+}
+.partner {
+  color: #80622f;
+  font-weight: bold;
+}
+.meeting {
+  background: var(--marsala);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 7px;
+  margin-top: 20px;
+}
+.meeting strong { color: #e7cb91; }
+.organizers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 900px;
+  margin: 35px auto 0;
+}
+.person {
+  text-align: center;
+  padding: 25px 15px;
+  background: white;
+  border-radius: 10px;
+  border-bottom: 3px solid var(--gold);
+}
+.person .initial {
+  width: 75px;
+  height: 75px;
+  margin: auto auto 15px;
+  border-radius: 50%;
+  background: var(--marsala);
+  color: #e7cb91;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+.person h3 { color: var(--marsala); }
+.simple-section { background: white; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  max-width: 950px;
+  margin: 30px auto 0;
+}
+.feature {
+  padding: 25px;
+  background: var(--cream);
+  border-radius: 8px;
+  text-align: center;
+}
+.feature h3 { color: var(--marsala); }
+footer {
+  background: var(--marsala-dark);
+  color: #eee2d5;
+  padding: 35px 8%;
+  text-align: center;
+}
+footer a { color: #e7cb91; text-decoration: none; }
+.small { font-size: 13px; color: #d4c1b6; }
+@media(max-width:650px) {
+  header { justify-content: center; text-align: center; }
+  nav { justify-content: center; gap: 12px; }
+  .reading-card { grid-template-columns: 1fr; }
+  .book-placeholder { min-height: 220px; }
+  .organizers { grid-template-columns: 1fr; }
+  section { padding: 48px 6%; }
+}
+</style>
+</head>
 
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">✧</div>
+    <strong>CLUBE ALQUIMIA</strong>
+  </div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#clube">O Clube</a>
+    <a href="#leitura">Leitura do mês</a>
+    <a href="#organizadoras">Organizadoras</a>
+    <a href="#universo">Universo literário</a>
+    <a href="#parceiros">Parceiros</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <h1>Livros que aproximam.<br>Amizades que transformam.</h1>
+    <div class="gold-line"></div>
+    <p>Um espaço para compartilhar histórias, descobrir novas leituras e criar conexões através da literatura.</p>
+  </div>
+</section>
+
+<section id="clube">
+  <h2 class="section-title">Conheça o Clube Alquimia</h2>
+  <div class="gold-line"></div>
+  <div class="about">
+    <p>Toda grande história começa de algum lugar. A nossa começou entre amigos, livros e uma boa conversa.</p>
+
+    <p>O Clube Alquimia dos Livros nasceu em 2024, a partir de amigos em comum que decidiram compartilhar a leitura de uma obra do escritor brasileiro Raphael Montes: <em>Jantar Secreto</em>.</p>
+
+    <p>Depois da leitura, durante um aniversário, surgiu uma conversa sobre o livro. Entre comentários, opiniões e impressões sobre a história, percebemos que compartilhar nossas experiências literárias poderia se transformar em algo muito maior.</p>
+
+    <p>Na época, participávamos de outra comunidade literária, mas aquela troca despertou em nós a vontade de construir um espaço próprio, com a nossa identidade e a nossa maneira de viver a literatura.</p>
+
+    <p>Assim, em agosto de 2024, nasceu o grupo do Clube Alquimia dos Livros. Dois meses depois, em outubro, realizamos nosso primeiro encontro presencial, dando início a uma trajetória de encontros, leituras e amizades.</p>
+
+    <p>Desde então, seguimos reunindo leitores, compartilhando histórias e criando momentos que vão muito além das páginas dos livros. Ao longo desses dois anos, construímos uma comunidade que tem na literatura seu ponto de partida, mas que encontra nas amizades uma de suas maiores riquezas.</p>
+
+    <p>Em 2025, demos mais um passo com nossa parceria com o Sebo Tesouro Perdido. Já em 2026, vivemos novas conquistas: realizamos nossa primeira oficina e firmamos nossa primeira parceria com uma editora, a Editora Rocco.</p>
+
+    <p>Hoje, o Clube Alquimia continua criando experiências e fortalecendo os laços entre pessoas que encontraram nos livros uma maneira de se conectar.</p>
+
+    <p>Porque, para nós, ler é também compartilhar, conhecer pessoas e construir amizades.</p>
+  </div>
+</section>
+
+<section class="reading" id="leitura">
+  <h2 class="section-title">Nossa leitura do mês</h2>
+  <p class="subtitle">Uma nova história para compartilhar com nossos leitores.</p>
+
+  <div class="reading-card">
+    <div class="book-placeholder">
+      <div>
+        <strong>CAPA OFICIAL</strong>
+        <p>Espaço reservado para a capa de Bons Tempos.</p>
+      </div>
+    </div>
+    <div>
+      <p class="partner">✦ LEITURA EM PARCERIA COM A EDITORA ROCCO ✦</p>
+      <h3>Bons Tempos</h3>
+      <p><strong>Autora:</strong> Caro</p>
+      <p>Uma leitura escolhida para abrir mais um ciclo de conversas, descobertas e encontros do Clube Alquimia.</p>
+
+      <div class="meeting">
+        <strong>Nosso encontro presencial</strong><br>
+        Domingo, 7 de fevereiro de 2027<br>
+        Às 16h<br>
+        Condomínio Estilo Golf — Novo Aleixo, Manaus
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="organizadoras">
+  <h2 class="section-title">Quem faz a Alquimia acontecer?</h2>
+  <p class="subtitle">Três idealizadoras que compartilham o amor pelos livros e o desejo de aproximar pessoas.</p>
+
+  <div class="organizers">
+    <div class="person">
+      <div class="initial">N</div>
+      <h3>Nathalie</h3>
+      <p>Idealizadora e organizadora</p>
+    </div>
+    <div class="person">
+      <div class="initial">T</div>
+      <h3>Tayana</h3>
+      <p>Idealizadora e organizadora</p>
+    </div>
+    <div class="person">
+      <div class="initial">J</div>
+      <h3>Jéssica</h3>
+      <p>Idealizadora e organizadora</p>
+    </div>
+  </div>
+</section>
+
+<section class="simple-section" id="universo">
+  <h2 class="section-title">Universo Literário</h2>
+  <p class="subtitle">A literatura vai muito além da última página.</p>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Autores</h3>
+      <p>Conheça escritores e suas trajetórias.</p>
+    </div>
+    <div class="feature">
+      <h3>Curiosidades</h3>
+      <p>Descubra histórias e detalhes por trás dos livros.</p>
+    </div>
+    <div class="feature">
+      <h3>Adaptações</h3>
+      <p>Livros que também ganharam vida nas telas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="parceiros">
+  <h2 class="section-title">Nossos parceiros</h2>
+  <p class="subtitle">Marcas e iniciativas que caminham conosco e fortalecem a experiência literária.</p>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Editora Rocco</h3>
+      <p>Parceria literária do Clube Alquimia.</p>
+    </div>
+    <div class="feature">
+      <h3>Sebo Tesouro Perdido</h3>
+      <p>Um parceiro da nossa trajetória desde 2025.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Clube Alquimia dos Livros</h2>
+  <p>Livros que aproximam. Amizades que transformam.</p>
+  <p><a href="https://www.instagram.com/clubealquimiadoslivros" target="_blank">Acompanhe nosso Instagram</a></p>
+  <p class="small">Manaus – Amazonas</p>
+</footer>
+
+</body>
+</html>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
